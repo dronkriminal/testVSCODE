@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Структура страницы и селекторы</title>
+    <style>
+        /* ============================================
+           ВСЕ ТИПЫ СЕЛЕКТОРОВ CSS
+           ============================================ */
+
+        /* 1. СЕЛЕКТОР ПО ТЕГУ — выбирает все элементы этого тега */
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #555;
+        }
+
+        /* 2. СЕЛЕКТОР ПО КЛАССУ (.) — выбирает все элементы с этим классом */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        /* 3. СЕЛЕКТОР ПО ID (#) — выбирает ОДИН уникальный элемент */
+        #main-header {
+            background-color: #34495e;
+            color: white;
+            padding: 30px 0;
+        }
+
+        #hero-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 0;
+        }
+
+        #contact-form {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        /* 4. СЕЛЕКТОР ПОТОМКА (пробел) — выбирает все вложенные элементы */
+        .card .card-title {
+            font-size: 20px;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .card .card-text {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* 5. СЕЛЕКТОР ПРЯМОГО ПОТОМКА (>) — только непосредственные вложенные */
+        .nav-list > li {
+            display: inline-block;
+            margin-right: 20px;
+        }
+
+        /* 6. СЕЛЕКТОР СОСЕДА СЛЕДУЮЩЕГО (+) — следующий элемент того же уровня */
+        h2 + p {
+            font-style: italic;
+            color: #888;
+        }
+
+        /* 7. СЕЛЕКТОР СОСЕДА ПО УРОВНЮ (~) — все последующие того же уровня */
+        .icon ~ span {
+            font-weight: bold;
+        }
+
+        /* 8. СЕЛЕКТОР ПО АТРИБУТУ [...] */
+        [data-category] {
+            border-left: 3px solid #3498db;
+            padding-left: 15px;
+        }
+
+        [type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+
+        [href] {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        [href]:hover {
+            text-decoration: underline;
+        }
+
+        /* 9. СЕЛЕКТОР ПО КЛАССУ И АТРИБУТУ — комбинация */
+        .btn[disabled] {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* 10. СЕЛЕКТОР НЕСКОЛЬКИХ КЛАССОВ (без пробела) — элемент с обоими классами */
+        .btn.primary {
+            background-color: #3498db;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        /* 11. СЕЛЕКТОР ИЛИ (,) — группа селекторов */
+        h1, h2, h3, h4 {
+            line-height: 1.3;
+        }
+
+        .feature, .benefit {
+            text-align: center;
+        }
+
+        /* 12. ПСЕВДОКЛАССЫ (:hover, :nth-child, :first-child и т.д.) */
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .grid-item:nth-child(odd) {
+            background-color: #f8f9fa;
+        }
+
+        .grid-item:nth-child(even) {
+            background-color: #ffffff;
+        }
+
+        .grid-item:first-child {
+            border-top-left-radius: 8px;
+            border-top-right-radius: 8px;
+        }
+
+        .grid-item:last-child {
+            border-bottom-left-radius: 8px;
+            border-bottom-right-radius: 8px;
+        }
+
+        /* 13. ПСЕВДОЭЛЕМЕНТЫ (::before, ::after) */
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: #3498db;
+            margin: 10px auto 0;
+        }
+
+        .feature::before {
+            content: '★';
+            display: block;
+            font-size: 30px;
+            color: #f39c12;
+            margin-bottom: 10px;
+        }
+
+        /* ============================================
+           ЛЭЙАУТЫ — СПОСОБЫ РАСПОЛОЖЕНИЯ БЛОКОВ
+           ============================================ */
+
+        /* Flexbox — для одномерных раскладок (ряд ИЛИ колонка) */
+        .flex-row {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .flex-row > * {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .flex-column {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Grid — для двумерных раскладок (строки И колонки одновременно) */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        /* Адаптивность через media queries */
+        @media (max-width: 768px) {
+            .grid-2,
+            .grid-3,
+            .grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ============================================
+           СТИЛИ ДЛЯ ДЕМО-БЛОКОВ
+           ============================================ */
+        section {
+            padding: 60px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .demo-block {
+            background: #ecf0f1;
+            padding: 20px;
+            margin: 10px 0;
+            border-radius: 4px;
+            text-align: center;
+        }
+
+        .sidebar {
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            min-height: 400px;
+        }
+
+        .content-area {
+            background: white;
+            padding: 20px;
+        }
+
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================
+         HEADER (ШАПКА)
+         ========================================== -->
+    <header id="main-header">
+        <div class="container">
+            <div class="logo">MySite</div>
+            <nav>
+                <!-- Класс + вложенный список -->
+                <ul class="nav-list">
+                    <li><a href="#hero">Главная</a></li>
+                    <li><a href="#about">О нас</a></li>
+                    <li><a href="#services">Услуги</a></li>
+                    <li><a href="#portfolio">Портфолио</a></li>
+                    <li><a href="#contact">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================
+         HERO SECTION (ГЛАВНЫЙ ЭКРАН)
+         ========================================== -->
+    <section id="hero-section">
+        <div class="container">
+            <h1 class="section-title">Добро пожаловать</h1>
+            <p>Изучаем правильную структуру HTML-страницы</p>
+            <button class="btn primary">Начать обучение</button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         СЕКЦИЯ 1: О НАС (Flexbox)
+         ========================================== -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">О нас</h2>
+            
+            <!-- Flex-контейнер с колонками -->
+            <div class="flex-row">
+                <div class="card feature">
+                    <h3>Миссия</h3>
+                    <p>Обучать современных веб-разработчиков</p>
+                </div>
+                <div class="card feature">
+                    <h3>Видение</h3>
+                    <p>Сделать вёрстку доступной для всех</p>
+                </div>
+                <div class="card feature">
+                    <h3>Ценности</h3>
+                    <p>Качество, практика, поддержка</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         СЕКЦИЯ 2: УСЛУГИ (Grid 3 колонки)
+         ========================================== -->
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Наши услуги</h2>
+            
+            <!-- Grid-сетка с карточками -->
+            <div class="grid-3">
+                <article class="card" data-category="web">
+                    <div class="card-image" style="height:150px;background:#3498db;border-radius:4px;margin-bottom:15px;"></div>
+                    <h3 class="card-title">Веб-дизайн</h3>
+                    <p class="card-text">Создаём красивые и удобные интерфейсы</p>
+                    <a href="#" class="btn primary">Заказать</a>
+                </article>
+
+                <article class="card" data-category="dev">
+                    <div class="card-image" style="height:150px;background:#9b59b6;border-radius:4px;margin-bottom:15px;"></div>
+                    <h3 class="card-title">Разработка</h3>
+                    <p class="card-text">Пишем чистый и поддерживаемый код</p>
+                    <a href="#" class="btn primary">Заказать</a>
+                </article>
+
+                <article class="card" data-category="seo">
+                    <div class="card-image" style="height:150px;background:#e74c3c;border-radius:4px;margin-bottom:15px;"></div>
+                    <h3 class="card-title">SEO</h3>
+                    <p class="card-text">Продвигаем сайты в поисковиках</p>
+                    <a href="#" class="btn primary">Заказать</a>
+                </article>
+
+                <article class="card" data-category="support">
+                    <div class="card-image" style="height:150px;background:#f39c12;border-radius:4px;margin-bottom:15px;"></div>
+                    <h3 class="card-title">Поддержка</h3>
+                    <p class="card-text">Техническая поддержка 24/7</p>
+                    <a href="#" class="btn primary">Заказать</a>
+                </article>
+
+                <article class="card" data-category="audit">
+                    <div class="card-image" style="height:150px;background:#1abc9c;border-radius:4px;margin-bottom:15px;"></div>
+                    <h3 class="card-title">Аудит</h3>
+                    <p class="card-text">Проверка и оптимизация сайтов</p>
+                    <a href="#" class="btn primary">Заказать</a>
+                </article>
+
+                <article class="card" data-category="teach">
+                    <div class="card-image" style="height:150px;background:#e91e63;border-radius:4px;margin-bottom:15px;"></div>
+                    <h3 class="card-title">Обучение</h3>
+                    <p class="card-text">Курсы по вёрстке и дизайну</p>
+                    <a href="#" class="btn primary">Заказать</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         СЕКЦИЯ 3: ПОРТФОЛИО (Grid 4 колонки)
+         ========================================== -->
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title">Портфолио</h2>
+            
+            <div class="grid-4">
+                <div class="card grid-item">Проект 1</div>
+                <div class="card grid-item">Проект 2</div>
+                <div class="card grid-item">Проект 3</div>
+                <div class="card grid-item">Проект 4</div>
+                <div class="card grid-item">Проект 5</div>
+                <div class="card grid-item">Проект 6</div>
+                <div class="card grid-item">Проект 7</div>
+                <div class="card grid-item">Проект 8</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         СЕКЦИЯ 4: КОНТАКТЫ (Форма + Сайдбар)
+         ========================================== -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Контакты</h2>
+            
+            <!-- Grid с основной областью и сайдбаром -->
+            <div class="grid-2">
+                <!-- Основная область с формой -->
+                <div class="content-area">
+                    <h3>Напишите нам</h3>
+                    <form id="contact-form">
+                        <label>
+                            Ваше имя:
+                            <input type="text" placeholder="Иван Иванов">
+                        </label>
+                        <label>
+                            Email:
+                            <input type="text" placeholder="email@example.com">
+                        </label>
+                        <label>
+                            Сообщение:
+                            <textarea style="width:100%;padding:10px;border:1px solid #ddd;border-radius:4px;margin-bottom:15px;" rows="4"></textarea>
+                        </label>
+                        <button type="submit" class="btn primary">Отправить</button>
+                    </form>
+                </div>
+
+                <!-- Сайдбар (боковая панель) -->
+                <aside class="sidebar">
+                    <h3>Контактная информация</h3>
+                    <p>📍 г. Москва, ул. Примерная, 10</p>
+                    <p>📞 +7 (999) 000-00-00</p>
+                    <p>✉️ info@mysite.com</p>
+                    
+                    <h4 style="margin-top:30px;">Соцсети</h4>
+                    <ul style="list-style:none;padding:0;">
+                        <li><a href="#" style="color:#3498db;">Telegram</a></li>
+                        <li><a href="#" style="color:#3498db;">VKontakte</a></li>
+                        <li><a href="#" style="color:#3498db;">YouTube</a></li>
+                    </ul>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         FOOTER (ПОДВАЛ)
+         ========================================== -->
+    <footer>
+        <div class="container">
+            <div class="grid-3">
+                <div>
+                    <h4>О компании</h4>
+                    <p>Мы создаём современные сайты с 2020 года.</p>
+                </div>
+                <div>
+                    <h4>Навигация</h4>
+                    <ul style="list-style:none;padding:0;">
+                        <li><a href="#" style="color:#bdc3c7;">Главная</a></li>
+                        <li><a href="#" style="color:#bdc3c7;">Блог</a></li>
+                        <li><a href="#" style="color:#bdc3c7;">Портфолио</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Правовая информация</h4>
+                    <p><a href="#" style="color:#bdc3c7;">Политика конфиденциальности</a></p>
+                    <p><a href="#" style="color:#bdc3c7;">Условия использования</a></p>
+                </div>
+            </div>
+            <p style="text-align:center;margin-top:40px;padding-top:20px;border-top:1px solid #34495e;">
+                &copy; 2026 Все права защищены
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
